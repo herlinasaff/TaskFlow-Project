@@ -1,4 +1,4 @@
-# Ringkasan PRD: TaskFlow
+# Ringkasan TaskFlow
 
 **Aplikasi:** Web To-Do List Harian untuk Semua Kalangan (Pelajar, Pekerja, Masyarakat Umum)  
 **Arsitektur Basis Data:** mysql 10.4.32-MariaDB (`InnoDB`) — Normalisasi 3NF  
