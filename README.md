@@ -1,4 +1,4 @@
-# Ringkasan PRD: TaskFlow
+# Ringkasan TaskFlow
 
 **Aplikasi:** Web To-Do List Harian untuk Semua Kalangan (Pelajar, Pekerja, Masyarakat Umum)  
 **Arsitektur Basis Data:** mysql 10.4.32-MariaDB (`InnoDB`) — Normalisasi 3NF  
@@ -10,21 +10,21 @@
 
 - **Fungsional (Sisi Pengguna):** Membantu pengguna dari segala usia mengelola tugas harian (pekerjaan, belajar, rumah tangga, kesehatan, maupun urusan pribadi) secara rapi berdasarkan kategori, multi-tag, prioritas, dan tenggat waktu, dilengkapi sistem poin sebagai motivasi ringan.
 - **Teknis (Sisi Arsitektur DBMS):** Menerapkan prinsip basis data relasional secara nyata di balik layar—meliputi normalisasi **UNF → 3NF**, relasi antar tabel (_1:N_ & _M:N_), serta nilai tambah **View**, **Trigger**, **Stored Procedure**, dan **Transaction (ACID)**.
-- **Kebijakan Tanpa RBAC:** Sistem tidak menerapkan _Role-Based Access Control_ (tidak ada halaman admin, moderator, atau kolom `role`). Seluruh pengguna memiliki hak akses setara atas data miliknya sendiri (`user_id`). Pemeliharaan sistem (audit data, pembersihan master tag, backup, dan _troubleshooting_) dilakukan langsung oleh developer melalui _database client_ (MySQL DBeaver dan phpMyAdmin).
+- **Kebijakan Tanpa RBAC:** Sistem tidak menerapkan _Role-Based Access Control_ (tidak ada halaman admin, moderator, atau kolom role). Seluruh pengguna memiliki hak akses setara atas data miliknya sendiri. Pemeliharaan sistem (audit data, pembersihan master tag, backup, dan _troubleshooting_) dilakukan langsung oleh developer melalui _database client_ (MySQL DBeaver dan phpMyAdmin).
 
 ---
 
 ## 2. Fitur Utama (Functional Requirements)
 
-1. **Autentikasi Pengguna (`users`):** Halaman Masuk dan Daftar Akun sebelum menuju menu utama, dengan isolasi data per akun (`user_id`), serta tombol Keluar (_Logout_).
+1. **Autentikasi Pengguna (`users`):** Halaman Masuk dan Daftar Akun sebelum menuju menu utama, dengan isolasi data per akun, serta tombol Keluar (_Logout_).
 2. **Profil & Poin Saya (`users`):** Menampilkan nama pengguna dan akumulasi `total_points` secara real-time di header dengan animasi umpan balik saat poin bertambah.
 3. **Kustomisasi Tema Warna:** 6 pilihan tema kustom (_Soft Pink_, _Soft Blue_, _Lylac_, _Soft Orange_, _Soft Green_, dan _Maroon_) yang mengubah palet aksen, latar, dan maskot aplikasi secara adaptif.
-4. **Kategori & Multi-Tag (`categories`, `tags`, `task_tags`):** Pengguna dapat mengelompokkan tugas ke dalam 1 kategori (1:N), membuat/menghapus kategori sendiri, dan menempelkan banyak tag sekaligus (M:N).
+4. **Kategori & Multi-Tag (`categories`, `tags`, `task tags`):** Pengguna dapat mengelompokkan tugas ke dalam 1 kategori (1:N), membuat/menghapus kategori sendiri, dan menempelkan banyak tag sekaligus (M:N).
 5. **Manajemen Tugas / CRUD (`tasks`):** Tambah, ubah, hapus, cari, dan filter tugas berdasarkan tampilan (_Aktif_, _Hari Ini_, _Terlewat_, _History_), kategori, atau tag.
-6. **Penyelesaian Tugas Atomik (`sp_complete_task`):** Saat pengguna menyelesaikan tugas, status berubah menjadi `done` sekaligus poin bertambah dalam satu transaksi atomik (ACID) yang aman dari _double-claim_ poin.
-7. **Pembersihan History (`sp_delete_completed_tasks`):** Pengguna dapat membersihkan seluruh tugas berstatus `done` di halaman _History_ dalam satu klik secara transaksional.
-8. **Aktivitas Terakhir Otomatis (`activity_logs`):** Menampilkan linimasa aktivitas terbaru pengguna (pembuatan tugas, perubahan status, perubahan tenggat waktu, pembersihan history) yang tercatat otomatis oleh _Trigger_ database.
-9. **Ringkasan Progres & Status Tenggat (`v_active_tasks`, `v_user_productivity`):** Menampilkan label tenggat ramah (_Terlewat_, _Hari Ini_, _Terjadwal_) serta halaman khusus _Ringkasan Progres_ berisi metrik dan bilah persentase penyelesaian per kategori.
+6. **Penyelesaian Tugas Atomik:** Saat pengguna menyelesaikan tugas, status berubah menjadi `done` sekaligus poin bertambah dalam satu transaksi atomik (ACID) yang aman dari _double-claim_ poin.
+7. **Pembersihan History:** Pengguna dapat membersihkan seluruh tugas berstatus `done` di halaman _History_ dalam satu klik secara transaksional.
+8. **Aktivitas Terakhir Otomatis:** Menampilkan linimasa aktivitas terbaru pengguna (pembuatan tugas, perubahan status, perubahan tenggat waktu, pembersihan history) yang tercatat otomatis oleh _Trigger_ database.
+9. **Ringkasan Progres & Status Tenggat:** Menampilkan label tenggat ramah (_Terlewat_, _Hari Ini_, _Terjadwal_) serta halaman khusus _Ringkasan Progres_ berisi metrik dan bilah persentase penyelesaian per kategori.
 
 ---
 
@@ -45,9 +45,9 @@ Antarmuka **TaskFlow** dirancang agar ramah di perangkat mobile sekaligus tampil
 ## 4. Ringkasan Normalisasi (UNF → 3NF)
 
 - **UNF:** Semua data (pengguna, kategori, tugas, multi-tag dipisah koma, dan riwayat aktivitas) berada dalam satu tabel datar.
-- **1NF:** Memecah kolom multi-nilai `tags` menjadi baris atomik dan memisahkan `activity_logs` ke tabel sendiri.
-- **2NF:** Menghilangkan _Partial Dependency_ dengan memisahkan master `tags` dan membentuk tabel pivot `task_tags` (_Composite PK_: `task_id`, `tag_id`).
-- **3NF:** Menghilangkan _Transitive Dependency_ dengan memisahkan data `users` dan `categories` ke tabel masing-masing yang dihubungkan via _Foreign Key_ di `tasks`.
+- **1NF:** Memecah kolom multi-nilai tag menjadi baris atomik dan memisahkan riwayat aktivitas ke tabel sendiri.
+- **2NF:** Menghilangkan _Partial Dependency_ dengan memisahkan master tag dan membentuk tabel pivot tag tugas.
+- **3NF:** Menghilangkan _Transitive Dependency_ dengan memisahkan data pengguna dan kategori ke tabel masing-masing yang dihubungkan via _Foreign Key_.
 
 ---
 
