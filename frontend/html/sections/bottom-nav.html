@@ -1,0 +1,53 @@
+<!-- Navigasi Bawah 6 Menu -->
+<nav aria-label="Navigasi Tampilan Utama" class="fixed bottom-0 inset-x-0 md:bottom-5 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 z-30">
+  <div class="bottom-nav-dock backdrop-blur-xl border-t-2 md:border-2 md:rounded-2xl px-2 py-2 md:px-2.5 md:py-2">
+    <div class="grid grid-cols-6 md:flex md:items-center gap-1 md:gap-1.5">
+      <button type="button" id="bnav-active" data-nav="active" class="bottom-nav-item flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-1 py-2 md:px-3.5 md:py-2.5 rounded-xl text-slate-600">
+        <span class="relative">
+          <i data-lucide="inbox" class="w-[18px] h-[18px]"></i>
+          <span id="bcount-active" class="md:hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-slate-800 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </span>
+        <span class="text-[10px] md:text-xs font-bold leading-none whitespace-nowrap">Aktif</span>
+        <span id="bcount-active-desk" class="nav-desk-badge hidden md:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0</span>
+      </button>
+
+      <button type="button" id="bnav-today" data-nav="today" class="bottom-nav-item flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-1 py-2 md:px-3.5 md:py-2.5 rounded-xl text-slate-600">
+        <span class="relative">
+          <i data-lucide="sun" class="w-[18px] h-[18px] text-amber-500"></i>
+          <span id="bcount-today" class="md:hidden hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold items-center justify-center">0</span>
+        </span>
+        <span class="text-[10px] md:text-xs font-bold leading-none whitespace-nowrap">Hari Ini</span>
+        <span id="bcount-today-desk" class="nav-desk-badge hidden md:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700">0</span>
+      </button>
+
+      <button type="button" id="bnav-overdue" data-nav="overdue" class="bottom-nav-item flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-1 py-2 md:px-3.5 md:py-2.5 rounded-xl text-slate-600">
+        <span class="relative">
+          <i data-lucide="clock" class="w-[18px] h-[18px] text-rose-500"></i>
+          <span id="bcount-overdue" class="md:hidden hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold items-center justify-center">0</span>
+        </span>
+        <span class="text-[10px] md:text-xs font-bold leading-none whitespace-nowrap">Terlewat</span>
+        <span id="bcount-overdue-desk" class="nav-desk-badge hidden md:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-600">0</span>
+      </button>
+
+      <span class="hidden md:block w-px h-6 bg-slate-200 mx-0.5"></span>
+
+      <button type="button" id="bnav-progress" data-nav="progress" class="bottom-nav-item flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-1 py-2 md:px-3.5 md:py-2.5 rounded-xl text-slate-600">
+        <i data-lucide="bar-chart-2" class="w-[18px] h-[18px]"></i>
+        <span class="text-[10px] md:text-xs font-bold leading-none whitespace-nowrap">Progres</span>
+      </button>
+
+      <button type="button" id="bnav-done" data-nav="done" class="bottom-nav-item flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-1 py-2 md:px-3.5 md:py-2.5 rounded-xl text-slate-600">
+        <span class="relative">
+          <i data-lucide="check-circle-2" class="w-[18px] h-[18px] text-emerald-500"></i>
+        </span>
+        <span class="text-[10px] md:text-xs font-bold leading-none whitespace-nowrap">Riwayat</span>
+        <span id="bcount-done-desk" class="nav-desk-badge hidden md:inline-flex text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">0</span>
+      </button>
+
+      <button type="button" id="bnav-activity" data-nav="activity" class="bottom-nav-item flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-1 py-2 md:px-3.5 md:py-2.5 rounded-xl text-slate-600">
+        <i data-lucide="activity" class="w-[18px] h-[18px]"></i>
+        <span class="text-[10px] md:text-xs font-bold leading-none whitespace-nowrap">Aktivitas</span>
+      </button>
+    </div>
+  </div>
+</nav>

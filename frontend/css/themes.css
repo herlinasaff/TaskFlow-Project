@@ -1,0 +1,91 @@
+/* Variabel 6 Tema Kustom */
+:root,
+[data-theme="soft-blue"] {
+  --bg-page: #F4F8FD;
+  --bg-accent-glow: rgba(59, 130, 246, 0.10);
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-soft: #EFF6FF;
+  --primary-soft-text: #1D4ED8;
+  --border-accent: #BFDBFE;
+  --ring-color: rgba(37, 99, 235, 0.25);
+  --icon-bg-1: #3B82F6;
+  --icon-bg-2: #06B6D4;
+  --dot-color: #3B82F6;
+  --nav-shadow: rgba(37, 99, 235, 0.22);
+}
+
+[data-theme="soft-pink"] {
+  --bg-page: #FDF5F7;
+  --bg-accent-glow: rgba(236, 72, 153, 0.10);
+  --primary: #DB2777;
+  --primary-hover: #BE185D;
+  --primary-soft: #FDF2F8;
+  --primary-soft-text: #BE185D;
+  --border-accent: #FBCFE8;
+  --ring-color: rgba(219, 39, 119, 0.25);
+  --icon-bg-1: #F472B6;
+  --icon-bg-2: #EC4899;
+  --dot-color: #EC4899;
+  --nav-shadow: rgba(219, 39, 119, 0.22);
+}
+
+[data-theme="lylac"] {
+  --bg-page: #F8F5FD;
+  --bg-accent-glow: rgba(139, 92, 246, 0.10);
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
+  --primary-soft: #F5F3FF;
+  --primary-soft-text: #6D28D9;
+  --border-accent: #DDD6FE;
+  --ring-color: rgba(124, 58, 237, 0.25);
+  --icon-bg-1: #A78BFA;
+  --icon-bg-2: #7C3AED;
+  --dot-color: #8B5CF6;
+  --nav-shadow: rgba(124, 58, 237, 0.22);
+}
+
+[data-theme="soft-orange"] {
+  --bg-page: #FFF8F3;
+  --bg-accent-glow: rgba(249, 115, 22, 0.10);
+  --primary: #EA580C;
+  --primary-hover: #C2410C;
+  --primary-soft: #FFF7ED;
+  --primary-soft-text: #C2410C;
+  --border-accent: #FED7AA;
+  --ring-color: rgba(234, 88, 12, 0.25);
+  --icon-bg-1: #FB923C;
+  --icon-bg-2: #EA580C;
+  --dot-color: #F97316;
+  --nav-shadow: rgba(234, 88, 12, 0.22);
+}
+
+[data-theme="soft-green"] {
+  --bg-page: #F3FAF6;
+  --bg-accent-glow: rgba(16, 185, 129, 0.10);
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-soft: #ECFDF5;
+  --primary-soft-text: #047857;
+  --border-accent: #A7F3D0;
+  --ring-color: rgba(5, 150, 105, 0.25);
+  --icon-bg-1: #34D399;
+  --icon-bg-2: #059669;
+  --dot-color: #10B981;
+  --nav-shadow: rgba(5, 150, 105, 0.22);
+}
+
+[data-theme="maroon"] {
+  --bg-page: #FAF6F6;
+  --bg-accent-glow: rgba(136, 19, 55, 0.08);
+  --primary: #881337;
+  --primary-hover: #6B0F2B;
+  --primary-soft: #FFF1F2;
+  --primary-soft-text: #881337;
+  --border-accent: #FECDD3;
+  --ring-color: rgba(136, 19, 55, 0.22);
+  --icon-bg-1: #9F1239;
+  --icon-bg-2: #6B0F2B;
+  --dot-color: #881337;
+  --nav-shadow: rgba(136, 19, 55, 0.22);
+}

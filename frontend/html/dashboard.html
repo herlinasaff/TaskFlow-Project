@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Konfigurasi & Aset -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Aplikasi Daftar Tugas Harian</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <!-- Kerangka Dasbor Utama -->
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <div id="slot-header"></div>
+    <div id="slot-sidebar"></div>
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-6 pt-5 pb-28 md:pb-32">
+      <div id="slot-tasks"></div>
+      <div id="slot-progress"></div>
+      <div id="slot-activity"></div>
+    </main>
+    <div id="slot-bottom-nav"></div>
+  </div>
+
+  <!-- Modal & Notifikasi -->
+  <div id="slot-task-modal"></div>
+  <div id="toast-container" class="fixed bottom-20 md:bottom-24 right-4 sm:right-6 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-full pointer-events-none"></div>
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

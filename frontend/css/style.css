@@ -1,0 +1,211 @@
+/* Tata Letak Dasar & Utilitas Tema */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(circle at top right, var(--bg-accent-glow), transparent 45%);
+  color: #0F172A;
+  transition: background-color 0.25s ease;
+}
+
+.btn-theme-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-theme-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.bg-theme-soft {
+  background-color: var(--primary-soft);
+  color: var(--primary-soft-text);
+}
+
+.border-theme-accent {
+  border-color: var(--border-accent);
+}
+
+.text-theme-primary {
+  color: var(--primary);
+}
+
+.input-theme:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring-color);
+  background-color: #FFFFFF;
+}
+
+.app-logo-box {
+  background: linear-gradient(135deg, var(--icon-bg-1), var(--icon-bg-2));
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Keselarasan Ukuran Header (40px) & Transisi Halaman */
+.header-control {
+  height: 40px;
+  min-height: 40px;
+  border-radius: 12px;
+}
+
+.page-view-panel {
+  min-height: 420px;
+}
+
+.view-enter {
+  animation: viewFadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes viewFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animasi Interaktif Maskot, Poin & Partikel */
+@keyframes pointPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-point-pop {
+  animation: pointPop 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes catWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+  55% {
+    transform: rotate(7deg) scale(1.06);
+  }
+  80% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+}
+
+.mascot-interactive {
+  cursor: pointer;
+}
+
+.mascot-interactive:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.mascot-interactive.is-wiggling {
+  animation: catWiggle 0.55s ease;
+}
+
+.confetti-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 80;
+  animation: confettiBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(220deg);
+  }
+}
+
+.task-card {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Panel Samping & Navigasi Bawah Menonjol */
+.sidebar-drawer {
+  transform: translateX(-110%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  opacity: 0;
+}
+
+.sidebar-drawer.is-open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.bottom-nav-dock {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: var(--border-accent);
+  box-shadow: 0 12px 34px -4px rgba(15, 23, 42, 0.16), 0 4px 14px -2px var(--nav-shadow);
+}
+
+.bottom-nav-item {
+  position: relative;
+  transition: color 0.18s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.bottom-nav-item:hover:not(.is-active) {
+  background-color: var(--primary-soft);
+  color: var(--primary-soft-text);
+}
+
+.bottom-nav-item.is-active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -3px var(--nav-shadow);
+}
+
+.bottom-nav-item.is-active i,
+.bottom-nav-item.is-active svg {
+  color: #FFFFFF !important;
+}
+
+.bottom-nav-item.is-active .nav-desk-badge {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}

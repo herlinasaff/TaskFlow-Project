@@ -1,0 +1,54 @@
+<!-- Seksi Ringkasan Progres -->
+<section id="view-progress-section" class="page-view-panel hidden space-y-4">
+  <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-theme-soft flex items-center justify-center shrink-0">
+          <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Ringkasan Progres</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Pantau pencapaian tugasmu secara keseluruhan maupun per kategori.</p>
+        </div>
+      </div>
+      <span id="overall-progress-pill" class="text-sm font-extrabold px-3.5 py-1.5 rounded-2xl bg-theme-soft border border-theme-accent">0%</span>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-100 space-y-2.5">
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-bold text-slate-700">Penyelesaian Keseluruhan</span>
+        <span id="overall-progress-caption" class="font-semibold text-slate-500">0 dari 0 tugas selesai</span>
+      </div>
+      <div class="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
+        <div id="overall-progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background-color: var(--primary);"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+        <p class="text-[11px] font-semibold text-slate-500">Total Tugas</p>
+        <p id="prog-stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+        <p class="text-[11px] font-semibold text-emerald-700">Selesai</p>
+        <p id="prog-stat-done" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-theme-soft border border-theme-accent/70">
+        <p class="text-[11px] font-semibold">Sedang Aktif</p>
+        <p id="prog-stat-active" class="text-2xl font-extrabold mt-1">0</p>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200/70">
+        <p class="text-[11px] font-semibold text-rose-700">Terlewat</p>
+        <p id="prog-stat-overdue" class="text-2xl font-extrabold text-rose-700 mt-1">0</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
+    <div class="flex items-center justify-between">
+      <h3 class="text-sm font-bold text-slate-900">Progres per Kategori</h3>
+      <button type="button" data-action="toggle-sidebar" class="text-xs font-semibold text-theme-primary hover:opacity-80">Kelola Kategori</button>
+    </div>
+    <div id="productivity-progress-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+  </div>
+</section>
