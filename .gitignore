@@ -1,0 +1,30 @@
+# File Sensitif & Variabel Lingkungan
+.env
+.env.*
+backend/.env
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+!*.env.example
+!frontend/.env.example
+
+# Log & Cadangan Data Lokal
+*.log
+npm-debug.log*
+*backup*.sql
+*dump*.sql
+
+# Dependensi & Hasil Build
+node_modules/
+dist/
+frontend/dist/
+
+# OS & Editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# PRD & Prototype
+taskflow_aplikasi_to_do_list_harian.html
+PRD.md
